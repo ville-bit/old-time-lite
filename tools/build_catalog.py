@@ -7,6 +7,8 @@ Step 2: read the full file list for each item from archive.org and write
   catalog/index.json      stations + shows (small, loaded at startup)
   catalog/<show-id>.json  [[title, "item/file.mp3", seconds], ...]  (loaded on demand)
 
+A show that can't be fetched keeps its entry and episode file from the previous run.
+
 Run from the project root:  python3 tools/build_catalog.py
 """
 import json, os, re, sys, time, urllib.parse, urllib.request
@@ -127,7 +129,9 @@ def episodes_for(show):
     for item in show["items"]:
         meta = get(f"https://archive.org/metadata/{item}")
         time.sleep(0.3)
-        for f in meta.get("files", []):
+        if not meta.get("files"):          # archive.org answers {} for an item it can't serve
+            raise RuntimeError(f"no file list for {item}")
+        for f in meta["files"]:
             name = f["name"]
             if "MP3" in f.get("format", "").upper() and name.lower().endswith(".mp3") and "/" not in name:
                 files.append((item, f))
@@ -152,26 +156,37 @@ def episodes_for(show):
 def main():
     src = json.load(open(SOURCES)) if os.path.exists(SOURCES) else discover()
     os.makedirs(OUT, exist_ok=True)
+    index_path = os.path.join(OUT, "index.json")
+    previous = {s["id"]: s for s in json.load(open(index_path))["shows"]} if os.path.exists(index_path) else {}
     index = {"stations": [], "shows": []}
+    kept = []
     for st in src["stations"]:
         index["stations"].append({"id": st, "shows": [s["id"] for s in src["shows"] if st in s["channels"]]})
     for show in src["shows"]:
+        path = os.path.join(OUT, show["id"] + ".json")
         try:
             eps = episodes_for(show)
+            if not eps:
+                raise RuntimeError("no episodes")
         except Exception as e:
-            print(f"  ! {show['id']}: {e}", file=sys.stderr)
+            old = previous.get(show["id"])
+            if old and os.path.exists(path):
+                index["shows"].append(old)
+                kept.append(show["id"])
+                print(f"  ! {show['id']}: {e} (kept the previous {old['n']} episodes)", file=sys.stderr)
+            else:
+                print(f"  ! {show['id']}: {e} (left out)", file=sys.stderr)
             continue
-        if not eps:
-            print(f"  ! {show['id']}: no episodes", file=sys.stderr)
-            continue
-        json.dump(eps, open(os.path.join(OUT, show["id"] + ".json"), "w"), separators=(",", ":"))
+        json.dump(eps, open(path, "w"), separators=(",", ":"))
         index["shows"].append({"id": show["id"], "name": show["name"], "n": len(eps)})
         print(f"  {show['id']}: {len(eps)} episodes (site lists {show['expected']})", file=sys.stderr)
     keep = {s["id"] for s in index["shows"]}
     for st in index["stations"]:
         st["shows"] = [s for s in st["shows"] if s in keep]
-    json.dump(index, open(os.path.join(OUT, "index.json"), "w"), separators=(",", ":"))
+    json.dump(index, open(index_path, "w"), separators=(",", ":"))
     print(f"done: {len(index['shows'])} shows, {sum(s['n'] for s in index['shows'])} episodes", file=sys.stderr)
+    if kept:
+        print(f"not refreshed, previous data kept: {', '.join(kept)}", file=sys.stderr)
 
 
 if __name__ == "__main__":
