@@ -12,7 +12,8 @@
   --accent: #ffb020;
   --on-accent: #000;
   --gutter: 20px;
-  --row: clamp(64px, calc(var(--full-h, var(--vv-h, 100dvh)) * .094), 92px);   /* sizes from the full screen when known, so it can't flicker */
+  --row: clamp(64px, calc(var(--vv-h, 100dvh) * .094), 92px);
+  --top: max(16px, env(safe-area-inset-top));   /* space above the top bar */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif;
   color-scheme: dark;
 }
@@ -41,7 +42,7 @@ button:disabled { cursor: default; }
   max-width: 480px;
   margin: 0 auto;
   /* top: room for the pinned top bar (40px) */
-  padding: calc(max(16px, env(safe-area-inset-top)) + 40px + 12px) var(--gutter) 0;
+  padding: calc(var(--top) + 40px + 12px) var(--gutter) 0;
   display: flex;
   flex-direction: column;
 }
@@ -56,9 +57,14 @@ button:disabled { cursor: default; }
 }
 .link { color: var(--accent); font-weight: 500; font-size: 17px; padding: 6px 2px; }
 
-/* top bar: mode switch on the left, full screen + sleep timer on the right */
+/* top bar: mode switch on the left, sleep timer on the right.
+   It must stay fixed to the very top, nearly full width, with a solid background: that is what stops iOS 27 from
+   blurring the top of the Home Screen app. */
 #app > .topbar {
-  position: absolute; top: max(16px, env(safe-area-inset-top)); left: var(--gutter); right: var(--gutter);
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1;
+  max-width: 480px; margin: 0 auto;
+  padding: var(--top) var(--gutter) 0;
+  background: var(--bg);
   display: flex; align-items: center; gap: 8px;
 }
 .topbar .spacer { flex: 1; }
@@ -215,7 +221,7 @@ button:disabled { cursor: default; }
 .cell.station.all { grid-column: span 3; text-transform: none; }
 .cell.station.all, .cell.sel {      /* the bottom row is taller and sits right on the bottom edge of the screen */
   min-height: calc(var(--row) * 1.4);
-  padding-bottom: 18px;               /* labels stay clear of the home-indicator bar without any extra safe-area strip */
+  padding-bottom: 28px;               /* labels stay clear of the home-indicator bar without any extra safe-area strip */
 }
 .cap.live { color: var(--accent); }
 
@@ -240,12 +246,11 @@ button:disabled { cursor: default; }
   50%      { opacity: 1;   box-shadow: 0 0 9px 1px rgba(255, 176, 32, .45); }
 }
 
-/* Home Screen web app: there are no browser toolbars, so pin to the screen edges. The height measured in JS can fall
-   short of the real screen by the home-indicator inset on iOS, which left a black gap along the bottom. */
-html.standalone, html.standalone body { min-height: var(--full-h, 100%); }
-html.standalone body { position: relative; }
-html.standalone #app { position: absolute; top: 0; left: 0; right: 0; height: var(--full-h, 100%); }
-html.standalone .overlay { position: absolute; top: 0; left: 0; right: 0; bottom: auto; height: var(--full-h, 100%); }
+/* Home Screen web app: the page starts below the status bar, so it is shorter than the screen and rows take a larger
+   share of it. */
+@media (display-mode: standalone) {
+  :root { --row: clamp(64px, calc(var(--vv-h, 100dvh) * .101), 92px); }
+}
 
 /* ---------- sheets ----------
    Plain fixed overlays rather than <dialog>: iOS browsers mis-size dialogs against their bottom toolbar
