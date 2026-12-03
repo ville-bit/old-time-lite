@@ -205,14 +205,18 @@ def episodes_for(show):
         if not meta.get("files"):          # archive.org answers {} for an item it can't serve
             raise RuntimeError(f"no file list for {item}")
         sums = set()
-        for f in meta["files"]:
-            name = f["name"]
-            if "MP3" in f.get("format", "").upper() and name.lower().endswith(".mp3") and "/" not in name:
-                if f.get("md5") in earlier or f"{item}/{name}" in exclude:   # repeats
-                    continue
-                files.append((item, f))
-                if f.get("md5"):
-                    sums.add(f["md5"])
+        mp3s = [f for f in meta["files"] if "MP3" in f.get("format", "").upper()
+                and f["name"].lower().endswith(".mp3") and "/" not in f["name"]]
+        names = {f["name"] for f in mp3s}
+        for f in mp3s:
+            if f.get("md5") in earlier or f"{item}/{f['name']}" in exclude:   # repeats
+                continue
+            if f.get("md5"):
+                sums.add(f["md5"])
+            # archive.org's own re-encode of an MP3 in the same item, e.g. name_64kb.mp3
+            if f.get("source") == "derivative" and f.get("original") in names:
+                continue
+            files.append((item, f))
         earlier |= sums
     durs = sorted(seconds(f.get("length")) for _, f in files if seconds(f.get("length")))
     floor = min(240, 0.25 * durs[len(durs) // 2]) if durs else 0   # skip teasers/bumpers, keep genuinely short shows

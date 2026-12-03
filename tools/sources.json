@@ -178,6 +178,9 @@
    ],
    "items": [
     "OTRR_Falcon_Singles"
+   ],
+   "exclude": [
+    "OTRR_Falcon_Singles/04 Les Damon Audio Brief.mp3"
    ]
   },
   {
@@ -706,6 +709,11 @@
    ],
    "items": [
     "OTRR_Let_George_Do_It_Singles"
+   ],
+   "exclude": [
+    "OTRR_Let_George_Do_It_Singles/LGDI 46-04-xx Audition #1 (George Lincoln, not Valentine).mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI 46-04-xx Audition #2 (Geo Lincoln, first scene is in elevator).mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI 46-05-14 Audition #3 The First Client (now Geo Valentine).mp3"
    ]
   },
   {

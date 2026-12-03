@@ -28,4 +28,5 @@ Add show ids (e.g. `tarzan suspense`) to rebuild only those.
 
 `tools/sources.json` maps each show to its archive.org item(s). Run with `--discover` to add items and shows that
 oldtime.radio has and the file lacks; it never removes anything, so hand edits stay. A show's `exclude` list names
-files to leave out (repeats of an episode already included). Files identical to one in an earlier item are skipped.
+files to leave out (repeats of an episode already included). Files identical to one in an earlier item are skipped,
+and so are archive.org's own re-encodes (`…_64kb.mp3`) of an MP3 in the same item.
