@@ -20,8 +20,12 @@ then Share → **Add to Home Screen**. It then launches full-screen like an app.
 
 ## Refresh the catalog
 
-`catalog/` is a snapshot of archive.org (163 shows, ~23.6k episodes). To rebuild it:
+`catalog/` is a snapshot of archive.org (163 shows, ~25k episodes). To rebuild it:
 
     python3 tools/build_catalog.py
 
-`tools/sources.json` maps each show to its archive.org item(s); delete it to re-discover from oldtime.radio's API.
+Add show ids (e.g. `tarzan suspense`) to rebuild only those.
+
+`tools/sources.json` maps each show to its archive.org item(s). Run with `--discover` to add items and shows that
+oldtime.radio has and the file lacks; it never removes anything, so hand edits stay. A show's `exclude` list names
+files to leave out (repeats of an episode already included). Files identical to one in an earlier item are skipped.
