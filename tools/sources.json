@@ -359,6 +359,9 @@
    ],
    "items": [
     "OurMissBrooks"
+   ],
+   "exclude": [
+    "OurMissBrooks/Omb1957-02-24357StretchHasAProblemrepeat030.mp3"
    ]
   },
   {
@@ -713,7 +716,19 @@
    "exclude": [
     "OTRR_Let_George_Do_It_Singles/LGDI 46-04-xx Audition #1 (George Lincoln, not Valentine).mp3",
     "OTRR_Let_George_Do_It_Singles/LGDI 46-04-xx Audition #2 (Geo Lincoln, first scene is in elevator).mp3",
-    "OTRR_Let_George_Do_It_Singles/LGDI 46-05-14 Audition #3 The First Client (now Geo Valentine).mp3"
+    "OTRR_Let_George_Do_It_Singles/LGDI 46-05-14 Audition #3 The First Client (now Geo Valentine).mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#011] - Drop Dead [510723].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#015] - Murder On Vacation [510827].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#017] - Big Brother [510521].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#018] - What Became of Terry Cable [510716].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#019] - The Discovery of Ponce the Lion [510430].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#020] - The Fearless Clown [510813].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#021] - The Man From French Guiana [510625].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#022] - Sucker Stunt [510611].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#023] - The Marauder [510212].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#039] - The Sedan from the City [501030].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#042] - Deal Me Out and I'll Deal You In [510820].mp3",
+    "OTRR_Let_George_Do_It_Singles/LGDI - [HSG_Synd.#043] - The Blue Plate Special [510903].mp3"
    ]
   },
   {
@@ -780,6 +795,24 @@
    ],
    "items": [
     "otr_campbellplayhouse"
+   ],
+   "exclude": [
+    "otr_campbellplayhouse/390917_AhWilderness.mp3",
+    "otr_campbellplayhouse/390924_WhatEveryWomanKnows.mp3",
+    "otr_campbellplayhouse/391001_TheCountOfMonteCristo.mp3",
+    "otr_campbellplayhouse/391015_Escape.mp3",
+    "otr_campbellplayhouse/391029_Magnificent_Ambersons.mp3",
+    "otr_campbellplayhouse/391210_Vanessa.mp3",
+    "otr_campbellplayhouse/391217_TheresAlwaysAWoman.mp3",
+    "otr_campbellplayhouse/400107_VanityFair.mp3",
+    "otr_campbellplayhouse/400114_TheodoraGoesWild.mp3",
+    "otr_campbellplayhouse/400121_TheCitadel.mp3",
+    "otr_campbellplayhouse/400310_CraigsWife.mp3",
+    "otr_campbellplayhouse/400324_JuneMoon.mp3",
+    "otr_campbellplayhouse/CampbellPlayhouse39-11-26Dodsworth.mp3",
+    "otr_campbellplayhouse/TheCampbellPlayhouse-390324-1620ThCentury.mp3",
+    "otr_campbellplayhouse/TheCampbellPlayhouse-400225-51OnlyAngelsHaveWings.mp3",
+    "otr_campbellplayhouse/TheCampbellPlayhouse-400331-56JaneEyre.mp3"
    ]
   },
   {
@@ -1310,6 +1343,9 @@
    ],
    "items": [
     "l-a-1953-11-20-xx-thanksgiving-in-pine-ridge"
+   ],
+   "exclude": [
+    "l-a-1953-11-20-xx-thanksgiving-in-pine-ridge/L&A 1945-01-22 (751) Lum Sang at Bazaar Saturday.mp3"
    ]
   },
   {
@@ -1343,6 +1379,9 @@
    ],
    "items": [
     "MartinAndLewis_OldTimeRadio"
+   ],
+   "exclude": [
+    "MartinAndLewis_OldTimeRadio/MartinLewisShow511221_049_HelenOConnell.mp3"
    ]
   },
   {
@@ -1759,6 +1798,9 @@
    ],
    "items": [
     "otr_easyaces"
+   ],
+   "exclude": [
+    "otr_easyaces/EasyAces-063JaneAndMargeMakeUpBettyLamarArrives.mp3"
    ]
   },
   {
